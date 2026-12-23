@@ -1,5 +1,8 @@
 # Sürüm Geçmişi (Changelog)
 
+## v1.28.1 — 2026-12-23
+- Eski sürümde açık kalan uygulamalar da ana ekrandayken kendiliğinden yeni sürüme geçer.
+
 ## v1.28.0 — 2026-12-23
 - **Otomatik güncelleme:** Uygulamaya geri dönülünce yeni sürüm aranır, ana ekran kendiliğinden yenilenir. Süren oyunlar bölünmez.
 
