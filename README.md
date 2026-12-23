@@ -9,7 +9,7 @@
   Ücretsiz, reklamsız, üyeliksiz. Telefona kurulur, internetsiz de çalışır.
 
   [![Canlı Site](https://img.shields.io/badge/Canlı%20Site-Hemen%20Oyna-f59e0b?style=for-the-badge&logo=cloudflare&logoColor=white)](https://teneffus.ns-som.workers.dev/)
-  [![Sürüm](https://img.shields.io/badge/Sürüm-v1.27.0-10b981?style=for-the-badge)](CHANGELOG.md)
+  [![Sürüm](https://img.shields.io/badge/Sürüm-v1.28.0-10b981?style=for-the-badge)](CHANGELOG.md)
   [![Gizlilik](https://img.shields.io/badge/Gizlilik-KVKK%20Notu-06b6d4?style=for-the-badge)](docs/PRIVACY.md)
   [![Lisans](https://img.shields.io/badge/Lisans-Tüm%20Hakları%20Saklıdır-475569?style=for-the-badge)](LICENSE)
 

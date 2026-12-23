@@ -1,5 +1,8 @@
 # Sürüm Geçmişi (Changelog)
 
+## v1.28.0 — 2026-12-23
+- **Otomatik güncelleme:** Uygulamaya geri dönülünce yeni sürüm aranır, ana ekran kendiliğinden yenilenir. Süren oyunlar bölünmez.
+
 ## v1.27.0 — 2026-12-23
 - **Yedekler:** Bu sefer oynamayan kişi silinmeden yedeğe sürüklenir, adı ve karakteri korunur, tek dokunuşla oyuna döner.
 - "Bizim Sınıf" adı **Bizim Ekip** oldu.
