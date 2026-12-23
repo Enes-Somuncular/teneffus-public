@@ -1,20 +1,32 @@
-# Mimari Bakış (Architecture Overview)
+# Mimari Bakış
 
-Teneffüs, birbirinden bağımsız elden ele parti oyunlarını tek bir çatı altında toplayan modüler bir istemci tarafı web uygulamasıdır.
+Teneffüs, birbirinden bağımsız oyunları tek çatı altında toplayan bir React uygulamasıdır. Oyunların tamamı cihazda çalışır; sunucu yalnızca anonim topluluk sayaçlarını tutar.
 
-## 1. Hub Registry Mimarisi
-- Her oyun kendi modülünde izole edilir ve merkezi bir `HUB_GAMES` oyun kayıt listesi (registry) üzerinden Hub'a bağlanır.
-- Hub (`/`), paylaşılan oyuncu ekibini, tüm oyunlar için devam eden oturum kartlarını, sürüm etiketlerini ve oyun rotalarını (`/oyun/:slug`) yönetir.
+## Oyun kayıt defteri
 
-## 2. Paylaşılan Pass-and-Play Bileşenleri & Mobil Korumalar
-- **Gizlilik Kalkanları (`PassPhoneShield`, `HoldToReveal`):** Elden ele telefon devrinde ekranın kazara görülmesini önleyen onay ve basılı tutarak açma bileşenleri.
-- **Dokunmatik Korumalar:** Çoklu dokunma (pinch-zoom) hareketlerini, uzun basma bağlam menüsünü ve oyun içi metin seçimini engelleyen mobil koruma katmanı (`mobileGuards`), form girişleri (`input`/`textarea`) hariç tüm ekranda aktif tutulur.
-- **Otomatik Konum & Sayaç Yönetimi:** Her faz/oyuncu geçişinde sayfa en üste hizalanır; tartışma sayaçları tur bazlı yenilenir.
+- Her oyun kendi modülündedir ve bir manifest ile ana ekrana bağlanır. Ana ekran kartı ve `/oyun/<oyun>` adresi bu manifestten oluşur.
+- Oyunlar ayrı parçalar hâlinde yüklenir.
 
-## 3. İzole Oyun Motorları (`Vampir-Köylü` & `Kelime Sahtekarı`)
-- **Vampir-Köylü:** Takım bazlı rol dağıtımı, rol içi ayarlar, gece takım oyu görünürlük kombinasyonları, çoklu doktor/dedektif/avcı motor desteği, gece çözümleme, koruma/sorgu/avcı zincirleri ve oylama akışı **21 Vitest birim testi** ile doğrulanır.
-- **Kelime Sahtekarı:** 10 kategori (450 kelime) + özel liste havuzu, sınırsız özel sahtekar desteği, zorlaştırılmış çağrışım ipuçları, tekrarsız kelime seçimi, Açık Masa / Gizli oylama, Türkçe karakter esnekliğiyle yazarak tahmin ve şıklı/sözlü son şans kuralları **11 Vitest birim testi** ile doğrulanır; tut-sürükle sıralama yardımcısı **3 birim testi** ile kapsanır (toplam **35 birim testi**).
+## Oyun motorları
 
-## 4. Çevrimdışı PWA & Edge Dağıtımı
-- **Service Worker:** Uygulama kabuğu (`/`), `manifest.webmanifest`, uygulama simgesi ve hash'li Vite JS/CSS paketleri cihazda önbelleğe alınır.
-- **Cloudflare Workers Static Assets:** Uygulama sunucusuz statik varlık olarak SPA fallback (`single-page-application`) yapılandırmasıyla Cloudflare edge ağı üzerinden sunulur.
+- Kurallar ve durum geçişleri arayüzden ayrı, saf TypeScript fonksiyonlarıdır ve Vitest ile test edilir.
+- Yarım kalan oyun cihaza kaydedilir ve ana ekrandan devam ettirilebilir.
+
+## Ortak parçalar
+
+- **Bizim Ekip:** Bütün parti oyunlarının kullandığı oyuncu ekibi. İsim düzenleme, rastgele kişi ekleme ve sürükleyerek sıralama içerir. Yedekler ayrı bir listede tutulur; oyunlar yalnızca oynayanları görür.
+- **Gizlilik ekranları:** Telefon elden ele geçerken rolün yanlışlıkla görülmesini önleyen onay ve basılı tutarak açma bileşenleri.
+- **Dokunma korumaları:** İstenmeyen yakınlaştırmayı, uzun basma menüsünü ve metin seçimini engeller; yazı alanlarına dokunmaz.
+
+## Çevrimdışı çalışma
+
+- Service worker derlemede üretilir ve bütün oyun parçalarını, görselleri ve yazı tiplerini önceden indirir. Hiç açılmamış bir oyun da internetsiz oynanır.
+- Yayın sırasında eksik gelen dosyalar önbelleğe alınmaz; eski sürüm çalışmaya devam eder.
+
+## Sunucu
+
+- **Cloudflare Workers Static Assets:** Uygulama dosyalarını sunar.
+- **`/api/stats`:** Topluluk sayaçları tek bir Durable Object'te toplanır. İstekler IP başına sınırlanır; IP adresi sayaçlara iletilmez.
+- **Web-Yönet:** Bakım modu ve duyurular ayrı bir panelden okunur. Panele ulaşılamazsa uygulama son bilinen ayarla devam eder.
+
+Neyin nereye gönderildiği [gizlilik notunda](PRIVACY.md) yazar.

@@ -1,5 +1,63 @@
 # Sürüm Geçmişi (Changelog)
 
+## v1.27.0 — 2026-12-23
+- **Yedekler:** Bu sefer oynamayan kişi silinmeden yedeğe sürüklenir, adı ve karakteri korunur, tek dokunuşla oyuna döner.
+- "Bizim Sınıf" adı **Bizim Ekip** oldu.
+
+## v1.26.1 — 2026-12-23
+- Gizlilik & KVKK notu baştan yazıldı: veri sorumlusu, sunucuya gidenler, Cloudflare, saklama süreleri, hukuki sebep ve haklar eklendi.
+- Ayarlar'a **Açık kaynak lisansları** eklendi, Beş Harf kelime listesinin kaynağı bu depoda yayımlandı.
+- Siteye temel güvenlik başlıkları eklendi.
+
+## v1.26.0 — 2026-12-23
+- **Ayarlar menüsü:** Ses, titreşim, uygulama gibi kurma, yenileme ve kayıtlı verileri silme.
+- Ana ekranın alt kısmı yenilendi.
+
+## v1.25.1 — 2026-12-23
+- Sürüklenen oyuncu kartı artık parmağın altında kalıyor.
+
+## v1.25.0 — 2026-12-23
+- **Bizim Sınıf:** Oyuncu ekibi sınıf fotoğrafına dönüştü. Çizilmiş karakterler, rastgele komik isimler, isim düzenleme ve geri alma eklendi.
+
+## v1.24.0 — 2026-12-23
+- Üç yeni tek kişilik oyun: **2048**, **Blok Blok** ve **Mayın Tarlası**.
+
+## v1.23.0 — 2026-12-23
+- Kelime Sahtekarı, Casus Kim?, Yasaklı Kelime ve Beş Harf kendi renklerine ve arka planlarına kavuştu.
+
+## v1.22.0 — 2026-12-23
+- Ana ekran resimli oyun kapaklarıyla yeniden tasarlandı. Yeni simge: gülen ü (v1.21.1).
+
+## v1.21.0 — 2026-12-22
+- Vampir-Köylü'ye **İftiracı** ve **Fedai** rolleri eklendi.
+
+## v1.20.0 — 2026-12-22
+- İlk tek kişilik oyun: **Beş Harf**.
+
+## v1.19.0 – v1.19.1 — 2026-12-22
+- Vampir-Köylü'ye **Uşak** rolü eklendi. Dedektif, daha önce sorguladığı kişileri görebiliyor.
+- Yayından hemen sonra görülen boş sayfa sorunu giderildi.
+
+## v1.18.0 — 2026-12-22
+- Geri bildirim penceresi ve yuvarlak topluluk istatistikleri düğmesi.
+
+## v1.13.0 – v1.17.0 — 2026-12-22
+- Vampir-Köylü altı klasik role sadeleştirildi; v1.8.0'da gelen ek roller kaldırıldı.
+- "Sabah Oldu" ve "Oylar Toplandı" ekranları, değişen hikâyeler, süre zili, gece ve gündüz arka planları eklendi.
+- Süre sayacı sayfa yenilense de doğru devam ediyor, oyun sırasında ekran kapanmıyor.
+
+## v1.12.0 — 2026-12-22
+- Çevrimiçi mod rafa kaldırıldı.
+- Hiç açılmamış oyunlar da çevrimdışı çalışıyor. Topluluk sayaçları eşzamanlı kayıtları kaybetmiyor.
+
+## v1.8.0 – v1.11.0 — 2026-11-24
+- Vampir-Köylü'ye ek roller ve rastgele takım dağılımı eklendi (v1.13.0'da sadeleştirildi).
+- Çevrimiçi Vampir-Köylü denemesi yapıldı (v1.12.0'da rafa kaldırıldı).
+- Yenile tuşunun eski sürümü getirebilmesi düzeltildi.
+
+## v1.7.3 – v1.7.4 — 2026-11-22
+- Vampir-Köylü'de Dedektif için yeni sorgu ayarları.
+
 ## v1.7.2 (Günlük Tekil Ziyaretçi Sayacı & Grafik Metriği — 2026-11-22)
 - **Günlük Tekil Ziyaretçi Takibi (`teneffus:daily-visit-counted:v1` & Worker `v` Kovaları):** Tarayıcı/cihaz başına aynı gün içinde en fazla `1` tekil ziyaret sayan tamamen anonim günlük ziyaretçi sayacı eklendi; siteye aynı gün yapılan tekrar girişler ve yenilemeler tekrar sayılmaz. Doğrudan bir oyun rotasına (`/oyun/...`) girildiğinde de günün tekil ziyareti kaydedilir.
 - **3 Sütunlu Canlı Nabız & Grafik Metriği (`CommunityStatsCard` & `CommunityStatsModal`):** Özet kartına **Ziyaret**, **Biten El** ve **Oyuncu** değerleri sığdırıldı; detay modalındaki grafikte **1 Hafta / 1 Ay / 1 Yıl** sekmeleri altında turkuaz renkli **Ziyaret** sütun grafiği ve günlük/toplam ziyaret özeti eklendi.

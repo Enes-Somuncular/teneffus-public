@@ -8,3 +8,7 @@ at https://teneffus.ns-som.workers.dev.
 No permission is granted to copy, redistribute, modify, or use the proprietary branding,
 assets, or underlying application source code without explicit written permission from
 the copyright holder (enesso.iletisim@icloud.com).
+
+Exception: files in the `third-party/` directory are not covered by the terms above.
+They remain under their own open source licenses, as stated in each file.
+`third-party/validWords.ts` is licensed under the Mozilla Public License 2.0.
